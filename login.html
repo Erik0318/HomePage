@@ -111,6 +111,7 @@
 
       const form = document.getElementById("loginForm");
       const result = document.getElementById("result");
+      const returnToChecklist = new URLSearchParams(location.search).get("next") === "leetcode";
 
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -131,6 +132,11 @@
         }
 
         const user = data.user;
+
+        if (returnToChecklist) {
+          window.location.replace("/leetcode/");
+          return;
+        }
 
         const { data: profile, error: profileError } = await supabase
           .from("profiles")
